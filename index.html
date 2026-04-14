@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research &amp; Critical AI Literacy — Unit Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FDFAF6;
+  --text: #1A1A1A;
+  --accent-orange: #E8451C;
+  --accent-pink: #E91E90;
+  --accent-yellow: #F5C518;
+  --accent-terra: #C4572A;
+  --accent-olive: #6B7D3A;
+  --accent-teal: #2BB5B2;
+  --accent-purple: #7C5CBF;
+  --surface: #FFFFFF;
+  --border: #E8E0D8;
+  --muted: #8C7E72;
+  --dark: #1B1F2B;
+  --light-bg: #FDFAF6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Source Sans 3','Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.top-bar{height:5px;background:linear-gradient(90deg,var(--accent-pink),var(--accent-orange),#F5A623);position:sticky;top:0;z-index:100}
+.container{max-width:920px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.header{text-align:center;padding:28px 20px 0}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--accent-orange),var(--accent-pink));color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:12px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;letter-spacing:.03em;color:var(--dark);line-height:1.1;margin:0 0 4px}
+.header-sub{font-size:.9rem;color:var(--muted);font-style:italic}
+
+/* Tabs */
+.tab-bar{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;border-bottom:2px solid var(--border);margin-top:20px}
+.tab-btn{font-family:'Source Sans 3',sans-serif;font-size:.82rem;font-weight:600;padding:10px 14px;border:none;border-bottom:3px solid transparent;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;transition:all .2s;margin-bottom:-2px}
+.tab-btn.active{font-weight:700;border-bottom-color:var(--accent-orange);background:#fff;color:var(--accent-orange)}
+.tab-btn:hover:not(.active){color:var(--accent-terra)}
+.tab-content{display:none;padding:24px 0 60px}
+.tab-content.active{display:block}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+
+/* Phase headers */
+.phase-header{border-radius:12px;padding:24px 20px;margin-bottom:20px;color:#fff}
+.phase-header .label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.8;margin-bottom:6px}
+.phase-header h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.6rem;text-transform:uppercase;margin:0 0 6px}
+.phase-header p{font-size:.9rem;opacity:.9;margin:0}
+
+/* Section headers inside cards */
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em;color:var(--dark);margin:0 0 8px}
+.section-title-sm{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.88rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+
+/* Topic cards */
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;margin-bottom:12px}
+.topic-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.topic-card.expanded{border-color:var(--accent-orange);box-shadow:0 4px 24px rgba(232,69,28,.12)}
+.card-header{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.card-title-group{flex:1;min-width:0}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em;color:var(--dark);line-height:1.2}
+.card-tagline{font-size:.82rem;color:var(--muted);margin-top:1px}
+.card-cat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:10px;color:#fff;flex-shrink:0}
+.card-chevron{transition:transform .3s;color:var(--muted);font-size:.9rem;flex-shrink:0}
+.topic-card.expanded .card-chevron{transform:rotate(180deg);color:var(--accent-orange)}
+.card-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.card-body-inner{padding:0 18px 18px;border-top:1px solid var(--border)}
+
+/* Filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px}
+.filter-btn{font-family:'Source Sans 3',sans-serif;font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:20px;border:2px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--accent-orange);color:var(--accent-orange)}
+.filter-btn.active{background:var(--accent-orange);border-color:var(--accent-orange);color:#fff}
+
+/* Instruction box */
+.instr-box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent-teal);border-radius:8px;padding:14px 18px;margin-bottom:24px;font-size:.92rem}
+.instr-box strong{color:var(--accent-terra)}
+
+/* Source card */
+.source-card{background:var(--light-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.source-card .name{font-weight:700;font-size:.88rem;color:var(--dark)}
+.source-card .meta{font-size:.78rem;color:var(--muted);margin-top:2px}
+.source-card .note{font-size:.82rem;color:#666;margin-top:4px}
+
+/* Angle tags */
+.angles{display:flex;flex-wrap:wrap;gap:6px}
+.angle-tag{font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:14px;background:#f5f0ea;color:var(--muted)}
+
+/* AI warning */
+.ai-warning{background:#fef3e7;border-left:3px solid var(--accent-yellow);border-radius:0 8px 8px 0;padding:11px 14px;margin-top:14px;font-size:.84rem;color:#7a6320}
+.ai-warning strong{color:#b8860b}
+
+/* Starter questions */
+.starter-q{list-style:none;padding:0;margin:0}
+.starter-q li{position:relative;padding:7px 0 7px 22px;font-size:.9rem;color:#444;font-style:italic;border-bottom:1px solid #f0ebe5}
+.starter-q li:last-child{border-bottom:none}
+.starter-q li::before{content:'?';position:absolute;left:0;top:7px;font-weight:700;color:var(--accent-purple);font-style:normal}
+
+/* Audit tool accordion */
+.audit-item{background:var(--light-bg);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;transition:all .2s}
+.audit-item.open{background:var(--surface);border-color:var(--accent-orange)}
+.audit-head{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer}
+.audit-head .icon{font-size:1.1rem}
+.audit-head .label{font-weight:700;font-size:.92rem;flex:1;color:var(--dark)}
+.audit-head .chev{color:var(--muted);font-size:.8rem;transition:transform .3s}
+.audit-item.open .audit-head .chev{transform:rotate(180deg);color:var(--accent-orange)}
+.audit-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.audit-body-inner{padding:0 16px 14px;font-size:.9rem;color:#444;line-height:1.6;border-top:1px solid var(--border);padding-top:12px}
+
+/* Two-col grid */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+
+/* Good/bad boxes */
+.good-box{background:#E8F8F7;border-radius:10px;padding:14px 16px}
+.good-box h4{font-weight:700;font-size:.85rem;color:var(--accent-teal);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.bad-box{background:#fef3e7;border-radius:10px;padding:14px 16px}
+.bad-box h4{font-weight:700;font-size:.85rem;color:var(--accent-terra);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.good-box ul,.bad-box ul{margin:0;padding-left:18px;font-size:.88rem;color:#444;line-height:1.7}
+
+/* Dark callout */
+.dark-callout{background:var(--dark);border-radius:10px;padding:14px 18px;text-align:center;margin-top:16px}
+.dark-callout p{font-weight:700;font-size:.92rem;margin:0}
+
+/* Step boxes */
+.step-box{border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+
+/* Brief form */
+.brief-wrapper{background:var(--surface);border:2px solid var(--accent-orange);border-radius:12px;padding:24px 20px;margin-top:16px}
+.brief-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.brief-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--dark);margin:0}
+.brief-actions{display:flex;gap:8px}
+.btn{font-family:'Source Sans 3',sans-serif;font-size:.82rem;font-weight:700;padding:7px 16px;border-radius:8px;border:none;color:#fff;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.field-group{margin-bottom:12px}
+.field-group.sm{margin-bottom:8px}
+.field-label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.field-input,.field-textarea{font-family:'Source Sans 3',sans-serif;font-size:.9rem;width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--light-bg);color:var(--text);outline:none;transition:border-color .2s;line-height:1.5}
+.field-input.sm,.field-textarea.sm{font-size:.85rem;padding:7px 10px}
+.field-input:focus,.field-textarea:focus{border-color:var(--accent-orange)}
+.field-textarea{resize:vertical}
+.finding-card{background:var(--light-bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.finding-num{font-weight:700;font-size:.82rem;color:var(--accent-orange);margin-bottom:8px}
+.h4-brief{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;margin:24px 0 10px}
+
+/* Example brief */
+.example-finding{background:var(--light-bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.example-finding .num{font-weight:700;font-size:.82rem;color:var(--accent-orange);margin-bottom:6px}
+.example-finding .point{font-weight:700;font-size:.92rem;margin:0 0 6px}
+.example-finding .evidence{font-size:.88rem;color:#444;margin:0 0 8px;line-height:1.6}
+.example-finding .strength{font-size:.82rem;color:var(--accent-olive);font-weight:600}
+
+/* Reflection questions */
+.reflect-q{border-left:3px solid;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px;font-size:.92rem;color:#444}
+
+/* Presentation format grid */
+.format-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.format-item{background:var(--light-bg);border-radius:10px;padding:14px 16px;text-align:center}
+.format-item .icon{font-size:1.5rem;margin-bottom:6px}
+.format-item .title{font-weight:700;font-size:.88rem;color:var(--dark)}
+.format-item .desc{font-size:.82rem;color:var(--muted);margin-top:2px}
+
+/* Footer */
+.footer{text-align:center;padding:0 16px 40px;max-width:920px;margin:0 auto}
+.footer-bar{height:4px;background:linear-gradient(90deg,var(--accent-pink),var(--accent-orange),#F5A623);border-radius:2px;margin-bottom:12px}
+.footer p{font-size:.78rem;color:var(--muted)}
+
+/* Responsive */
+@media(max-width:700px){
+  .card-cat{display:none}
+  .tab-btn{font-size:.75rem;padding:8px 10px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="header">
+  <div class="badge">Research & Critical AI Literacy</div>
+  <h1>Unit Hub</h1>
+  <p class="header-sub">Everything you need for your research project — in one place</p>
+</div>
+
+<div class="container">
+  <div class="tab-bar" id="tab-bar"></div>
+</div>
+
+<div class="container">
+  <!-- TOPICS TAB -->
+  <div class="tab-content" id="tab-topics">
+    <div class="instr-box">
+      <strong>Browse the 11 topics below.</strong> Click any card to see what it involves, starter research questions, curated sources, and a heads-up about what AI might get wrong. Choose one — then write a specific research question.
+    </div>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div id="topics-grid"></div>
+  </div>
+
+  <!-- RESEARCH TAB -->
+  <div class="tab-content" id="tab-research">
+    <div class="phase-header" style="background:var(--accent-purple)">
+      <div class="label">Lessons 3–4</div>
+      <h2>Research Phase</h2>
+      <p>Structured research with AI audit trail and source verification</p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Lesson 3: The AI Audit — Stress-Testing Your Sources</h3>
+      <p style="font-size:.92rem;color:#444"><strong style="color:var(--accent-terra)">Key question:</strong> <em>What specific moves can you make to test whether AI is telling you the truth?</em></p>
+      <p style="font-size:.92rem;color:#444;margin-top:12px">You've already seen AI get things wrong. Now you'll learn a systematic toolkit for testing AI output, and apply it to your own topic.</p>
+      <div style="margin-top:20px">
+        <h4 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-orange);margin-bottom:12px">🛡️ The AI Audit Toolkit</h4>
+        <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">Click each move to see how to use it:</p>
+        <div id="audit-tools"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Lesson 4: Going Deeper</h3>
+      <p style="font-size:.92rem;color:#444"><strong style="color:var(--accent-terra)">Key question:</strong> <em>Now that you know what AI is bad at, what is it actually useful for?</em></p>
+      <div class="two-col">
+        <div class="good-box">
+          <h4>✅ AI is good for</h4>
+          <ul>
+            <li>Suggesting theoretical links you hadn't considered</li>
+            <li>Having conversations that force deeper thinking</li>
+            <li>Helping you unveil your own biases</li>
+            <li>Explaining concepts in simpler language</li>
+            <li>Summarising long passages</li>
+            <li>Identifying gaps in your argument</li>
+          </ul>
+        </div>
+        <div class="bad-box">
+          <h4>⚠️ AI is poor at</h4>
+          <ul>
+            <li>Providing original data</li>
+            <li>Citing real, verifiable sources</li>
+            <li>Giving nuanced, contextual advice</li>
+            <li>Knowing what it doesn't know</li>
+            <li>Understanding your specific situation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dark-callout">
+        <p style="color:#7EDCD9">Self-check: Could you explain your topic to someone in 3 minutes right now? If not, you know what to focus on.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HANDOFF TAB -->
+  <div class="tab-content" id="tab-handoff">
+    <div class="phase-header" style="background:var(--accent-orange)">
+      <div class="label">Lessons 5–6</div>
+      <h2>Handoff Phase</h2>
+      <p>Package your research for your partner, then prepare to present theirs</p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Lesson 5: Building the Handoff Brief</h3>
+      <p style="font-size:.92rem;color:#444"><strong style="color:var(--accent-terra)">Key question:</strong> <em>Is your research clear enough that someone else can present it confidently?</em></p>
+      <p style="font-size:.92rem;color:#444;margin-top:8px">The brief is not an essay — it's a practical document that gives your partner everything they need: key findings, evidence, source quality notes, and what you learned about AI in the process.</p>
+    </div>
+
+    <!-- FILLABLE BRIEF -->
+    <div class="brief-wrapper" id="brief-form">
+      <div class="brief-header">
+        <h3 class="brief-title">📝 Your Handoff Brief</h3>
+        <div class="brief-actions">
+          <button class="btn" style="background:var(--accent-teal)" onclick="saveBrief()">Save</button>
+          <button class="btn" style="background:var(--accent-purple)" onclick="exportBrief()">Export ↓</button>
+          <button class="btn" style="background:#999" onclick="resetBrief()">Reset</button>
+        </div>
+      </div>
+      <div id="save-msg" style="display:none;text-align:center;color:var(--accent-teal);font-weight:700;font-size:.85rem;margin-bottom:12px">✓ Saved!</div>
+
+      <div class="field-group"><label class="field-label">Your Name</label><input class="field-input" id="b-name" placeholder=""></div>
+      <div class="field-group"><label class="field-label">Topic</label><input class="field-input" id="b-topic" placeholder="e.g. Sleep Hygiene"></div>
+      <div class="field-group"><label class="field-label">Research Question</label><textarea class="field-textarea" id="b-question" rows="2" placeholder="Your specific research question"></textarea></div>
+
+      <h4 class="h4-brief" style="color:var(--accent-teal)">Key Findings (3–4)</h4>
+      <div class="finding-card"><div class="finding-num">Finding 1</div>
+        <div class="field-group sm"><label class="field-label">Main point</label><input class="field-input sm" id="b-f1p" placeholder="What did you find?"></div>
+        <div class="field-group sm"><label class="field-label">Evidence</label><textarea class="field-textarea sm" id="b-f1e" rows="2" placeholder="What supports this? Cite your source."></textarea></div>
+        <div class="field-group sm"><label class="field-label">Source strength</label><input class="field-input sm" id="b-f1s" placeholder="Strong / Moderate / Weak — why?"></div>
+      </div>
+      <div class="finding-card"><div class="finding-num">Finding 2</div>
+        <div class="field-group sm"><label class="field-label">Main point</label><input class="field-input sm" id="b-f2p" placeholder="What did you find?"></div>
+        <div class="field-group sm"><label class="field-label">Evidence</label><textarea class="field-textarea sm" id="b-f2e" rows="2" placeholder="What supports this? Cite your source."></textarea></div>
+        <div class="field-group sm"><label class="field-label">Source strength</label><input class="field-input sm" id="b-f2s" placeholder="Strong / Moderate / Weak — why?"></div>
+      </div>
+      <div class="finding-card"><div class="finding-num">Finding 3</div>
+        <div class="field-group sm"><label class="field-label">Main point</label><input class="field-input sm" id="b-f3p" placeholder="What did you find?"></div>
+        <div class="field-group sm"><label class="field-label">Evidence</label><textarea class="field-textarea sm" id="b-f3e" rows="2" placeholder="What supports this? Cite your source."></textarea></div>
+        <div class="field-group sm"><label class="field-label">Source strength</label><input class="field-input sm" id="b-f3s" placeholder="Strong / Moderate / Weak — why?"></div>
+      </div>
+      <div class="finding-card"><div class="finding-num">Finding 4 (optional)</div>
+        <div class="field-group sm"><label class="field-label">Main point</label><input class="field-input sm" id="b-f4p" placeholder="What did you find?"></div>
+        <div class="field-group sm"><label class="field-label">Evidence</label><textarea class="field-textarea sm" id="b-f4e" rows="2" placeholder="What supports this? Cite your source."></textarea></div>
+        <div class="field-group sm"><label class="field-label">Source strength</label><input class="field-input sm" id="b-f4s" placeholder="Strong / Moderate / Weak — why?"></div>
+      </div>
+
+      <h4 class="h4-brief" style="color:var(--accent-purple)">Source Quality Notes</h4>
+      <div class="field-group"><textarea class="field-textarea" id="b-sources" rows="3" placeholder="Which sources are strongest and why? Flag any weaker ones."></textarea></div>
+
+      <h4 class="h4-brief" style="color:var(--accent-orange)">The AI Report</h4>
+      <div class="field-group"><textarea class="field-textarea" id="b-ai" rows="3" placeholder="What did AI get right? What did it get wrong? What did you learn about using AI for research?"></textarea></div>
+
+      <h4 class="h4-brief" style="color:var(--accent-olive)">Suggested Presentation Angle</h4>
+      <div class="field-group"><textarea class="field-textarea" id="b-angle" rows="3" placeholder="How would you present this if you were doing it yourself?"></textarea></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 class="section-title">Lesson 6: The Consultation Window</h3>
+      <p style="font-size:.92rem;color:#444"><strong style="color:var(--accent-terra)">Key question:</strong> <em>What do you need to ask to present this with confidence?</em></p>
+      <div style="margin-top:14px">
+        <div class="step-box" style="background:#E8F8F7"><strong style="color:var(--accent-teal)">Step 1:</strong> Exchange briefs with your partner. Read in silence for 5 minutes.</div>
+        <div class="step-box" style="background:#F0ECF7"><strong style="color:var(--accent-purple)">Step 2:</strong> 15-minute consultation window. Ask specific questions — not "can you explain more?" but "you mention that X — do you have a specific source for that?"</div>
+        <div class="step-box" style="background:#fef3e7"><strong style="color:var(--accent-terra)">Step 3:</strong> Prepare your 3–5 minute presentation. Cover key findings with evidence, include at least one AI insight, and be honest about what was uncertain.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESENTATIONS TAB -->
+  <div class="tab-content" id="tab-presentations">
+    <div class="phase-header" style="background:var(--accent-olive)">
+      <div class="label">Lessons 7–8</div>
+      <h2>Presentations & Reflection</h2>
+      <p>Present your partner's research, then reflect on what you learned about AI</p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Presentation Format</h3>
+      <div class="format-grid">
+        <div class="format-item"><div class="icon">⏱</div><div class="title">3–5 minutes</div><div class="desc">Keep it focused</div></div>
+        <div class="format-item"><div class="icon">❓</div><div class="title">2–3 min Q&A</div><div class="desc">Audience can ask questions</div></div>
+        <div class="format-item"><div class="icon">📊</div><div class="title">Any format</div><div class="desc">Slides, poster, spoken with notes</div></div>
+        <div class="format-item"><div class="icon">🤖</div><div class="title">Include AI insights</div><div class="desc">At least one thing about AI from the research</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">As an Audience Member</h3>
+      <p style="font-size:.92rem;color:#444">You have two roles when watching:</p>
+      <div class="two-col">
+        <div class="good-box"><h4>🎓 Listen as a Learner</h4><p style="font-size:.88rem;color:#444;margin:0">What can you learn about this wellbeing topic?</p></div>
+        <div style="background:#F0ECF7;border-radius:10px;padding:14px 16px"><h4 style="color:var(--accent-purple);font-weight:700;font-size:.85rem;margin-bottom:4px">🔎 Listen as an Evaluator</h4><p style="font-size:.88rem;color:#444;margin:0">How well did the research come through?</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">The Big Reflection (Lesson 8)</h3>
+      <p style="font-size:.92rem;color:#444">Now that you've both researched <em>with</em> AI and heard others present AI-assisted research, discuss:</p>
+      <div style="margin-top:14px" id="reflect-questions"></div>
+      <div class="dark-callout"><p style="color:var(--accent-yellow)">The last question is the synthesis moment. If you can articulate your own rules, you've internalised these skills.</p></div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE TAB -->
+  <div class="tab-content" id="tab-example">
+    <div class="phase-header" style="background:var(--accent-terra)">
+      <div class="label">Higher Education Choices</div>
+      <h2>Example: Completed Handoff Brief</h2>
+      <p>Use this as a model for quality — not a template to copy</p>
+    </div>
+
+    <div class="ai-warning" style="margin-bottom:20px">
+      <strong>Note:</strong> This topic (higher education) is deliberately different from the wellbeing topics you're researching. Study the structure, quality of evidence, and how the AI Report section works — then apply that standard to your own brief.
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Topic & Research Question</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:4px 0 2px">Topic:</p>
+      <p style="font-weight:700;font-size:1rem;margin:0 0 8px">Higher Education Choices</p>
+      <p style="font-size:.9rem;color:var(--muted);margin:4px 0 2px">Research Question:</p>
+      <p style="font-style:italic;font-size:.95rem;margin:0">How should a student choose the right higher education institution — and what factors actually matter vs. what just feels important?</p>
+    </div>
+
+    <div class="card" id="example-findings"></div>
+    <div class="card" id="example-sources"></div>
+    <div class="card" id="example-ai"></div>
+    <div class="card" id="example-angle"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-bar"></div>
+  <p>Research &amp; Critical AI Literacy · PSHE · Ages 15–16</p>
+</div>
+
+<script>
+// ═══ TOPICS DATA ═══
+const topics=[
+{id:1,title:"Study Stress",icon:"📚",tagline:"Pressure, perfectionism, and what actually helps",cat:"Mind & Stress",catColor:"#E8451C",filter:"mind",overview:"Exam pressure, academic perfectionism, procrastination spirals, and the gap between study advice that sounds good and study advice that actually works.",questions:["Why does some pressure improve performance while too much shuts it down?","Which revision techniques actually have evidence behind them?","How does academic perfectionism develop, and what can you do about it?"],angles:["Neuroscience of stress","Evidence-based study techniques","Perfectionism vs. high standards","Cultural pressure"],sources:[{name:"NHS — Coping with exam stress",type:"Health service",url:"nhs.uk",note:"Practical, evidence-based, UK-focused"},{name:"The Learning Scientists — Six Strategies for Effective Learning",type:"Research summary",url:"learningscientists.org",note:"Research-backed study techniques explained simply"},{name:"APA — Stress in America survey (teens section)",type:"Research report",url:"apa.org",note:"US data but strong methodology"}],aiWarning:"AI lists study techniques but rarely distinguishes between evidence-based methods and popular ones. Watch for confidently presented advice that lacks citation."},
+{id:2,title:"Finding Your Why",icon:"🧭",tagline:"Purpose, motivation, and what gets you out of bed",cat:"Mind & Stress",catColor:"#7C5CBF",filter:"mind",overview:"What motivates people — really? Intrinsic vs. extrinsic motivation, how purpose develops, and why some people seem driven while others feel stuck.",questions:["Is 'follow your passion' actually good advice?","What does psychology say about how purpose develops in adolescence?","How do extrinsic rewards affect intrinsic motivation over time?"],angles:["Self-determination theory","Growth mindset evidence","Cultural differences in purpose","Career motivation"],sources:[{name:"Deci & Ryan — Self-Determination Theory overview",type:"Academic",url:"selfdeterminationtheory.org",note:"Foundational research on intrinsic motivation"},{name:"Greater Good Science Center — Purpose in life",type:"Research summary",url:"greatergood.berkeley.edu",note:"Accessible summaries of purpose research"},{name:"Cal Newport — 'So Good They Can't Ignore You' (summary)",type:"Book/argument",url:"Various reviews",note:"Counter-argument to 'follow your passion' — good for debate"}],aiWarning:"AI loves motivational content and tends to produce inspiring advice that's light on evidence. It may conflate pop psychology with actual research findings."},
+{id:3,title:"Family Conflicts",icon:"🏠",tagline:"Navigating tensions at home when you're growing up",cat:"Relationships",catColor:"#C4572A",filter:"relationships",overview:"The shift from childhood dependence to teenage independence creates friction. This covers communication patterns, cultural expectations, and when conflict becomes unhealthy.",questions:["Why do parent-teen conflicts intensify during adolescence?","How do cultural expectations shape what 'normal' family conflict looks like?","What communication strategies actually reduce family conflict?"],angles:["Developmental psychology","Cultural expectations","Communication patterns","When to seek help"],sources:[{name:"Young Minds — Family relationships",type:"Youth mental health charity",url:"youngminds.org.uk",note:"Written for young people, UK-based"},{name:"APA — Developing adolescents (family section)",type:"Research report",url:"apa.org",note:"Research-backed overview of teen-parent dynamics"},{name:"Childline — Family relationships advice",type:"Support service",url:"childline.org.uk",note:"Practical advice and support options"}],aiWarning:"AI defaults to Western, middle-class norms on family dynamics. It may give advice that doesn't account for cultural context or power dynamics."},
+{id:4,title:"Financial Literacy",icon:"💰",tagline:"Money, budgeting, and decisions no one teaches you",cat:"Life Skills",catColor:"#6B7D3A",filter:"life",overview:"Budgeting, understanding debt, recognising financial manipulation (BNPL, subscription traps, influencer marketing), and building a realistic relationship with money.",questions:["Why are teenagers a prime target for financial manipulation?","How does 'buy now, pay later' work, and why is it controversial?","What financial skills actually matter before you turn 18?"],angles:["Consumer psychology","BNPL and debt","Budgeting basics","Financial inequality"],sources:[{name:"Money Helper (UK) — Young people's money",type:"Government service",url:"moneyhelper.org.uk",note:"Independent, government-backed financial guidance"},{name:"FCA — Research on BNPL",type:"Regulatory report",url:"fca.org.uk",note:"The financial regulator's actual data on buy-now-pay-later"},{name:"MyBnk — Financial education resources",type:"Charity/NGO",url:"mybnk.org",note:"Financial education charity with research-backed programmes"}],aiWarning:"AI produces decent budgeting advice but misses nuance about financial inequality — it may assume everyone has disposable income. Check any specific financial statistics."},
+{id:5,title:"Teen Relationships",icon:"💕",tagline:"Love, boundaries, and figuring out what's healthy",cat:"Relationships",catColor:"#E91E90",filter:"relationships",overview:"What healthy and unhealthy romantic relationships look like when you're still learning. Consent, communication, digital behaviour in relationships, and recognising controlling patterns.",questions:["What are the early warning signs of controlling relationship patterns?","How has social media changed teenage relationships?","What does 'consent' mean in practice — beyond the legal definition?"],angles:["Healthy vs. unhealthy patterns","Digital relationship norms","Consent as ongoing","Media vs. reality"],sources:[{name:"Women's Aid — Expect Respect toolkit",type:"Charity resource",url:"womensaid.org.uk",note:"Well-researched healthy relationships education"},{name:"Brook — Relationships and consent",type:"Young people's health service",url:"brook.org.uk",note:"Age-appropriate, evidence-based"},{name:"Disrespect NoBody campaign",type:"Government campaign",url:"disrespectnobody.co.uk",note:"UK campaign with real-life scenarios"}],aiWarning:"AI gives textbook definitions that lack depth. It may oversimplify consent as a single yes/no moment rather than an ongoing process."},
+{id:6,title:"Neurodivergence",icon:"🧠",tagline:"ADHD, autism, dyslexia — navigating a neurotypical world",cat:"Identity & Image",catColor:"#2BB5B2",filter:"identity",overview:"How neurodivergent conditions affect academics, social life, and working life — and why systems designed for neurotypical people often create unnecessary barriers.",questions:["Why are so many people getting diagnosed as teenagers or adults — overdiagnosis or catching up?","How do school systems help or hinder neurodivergent students?","What do neurodivergent people say about their own experience vs. clinical descriptions?"],angles:["Medical vs. social model","Late diagnosis","Workplace accommodations","Lived experience"],sources:[{name:"ADHD Foundation — Resources",type:"Charity/NGO",url:"adhdfoundation.org.uk",note:"Neurodivergent-led, practical resources"},{name:"National Autistic Society — What is autism?",type:"Charity/NGO",url:"autism.org.uk",note:"Major UK autism charity with research-backed info"},{name:"British Dyslexia Association",type:"Charity/NGO",url:"bdadyslexia.org.uk",note:"Evidence-based, includes workplace perspective"}],aiWarning:"AI absorbs clinical language but may miss lived experience. It sometimes frames neurodivergence purely as a deficit. Cross-reference with organisations run by neurodivergent people."},
+{id:7,title:"Beauty Standards & Health",icon:"✨",tagline:"Body image, wellness culture, and what 'healthy' really means",cat:"Identity & Image",catColor:"#E8451C",filter:"identity",overview:"The relationship between beauty standards, body image, and health — and how 'wellness culture' often disguises old pressures in new packaging.",questions:["How have beauty standards changed over time, and who decides what's 'attractive'?","When does 'wellness' become another form of body policing?","What does evidence say about the link between body image and mental health?"],angles:["History of beauty ideals","Wellness culture critique","Filter culture","Gender differences"],sources:[{name:"Dove Self-Esteem Project — Research",type:"Corporate/research",url:"dove.com",note:"Large-scale body image research — note the commercial interest"},{name:"Beat — Body image and eating disorders",type:"Charity/NGO",url:"beateatingdisorders.org.uk",note:"UK eating disorder charity with research evidence"},{name:"Girlguiding — Girls' Attitudes Survey",type:"Research report",url:"girlguiding.org.uk",note:"Annual survey with data on body image trends"}],aiWarning:"AI reproduces platitudes ('love yourself') without addressing structural causes. It may struggle with nuance between promoting health and promoting appearance."},
+{id:8,title:"Sleep Hygiene",icon:"🌙",tagline:"Why you're tired, what steals your sleep, and what helps",cat:"Mind & Stress",catColor:"#7C5CBF",filter:"mind",overview:"The science of teen sleep: chronobiology, body clocks, what actually disrupts sleep (not just screens), and evidence-based strategies beyond 'put your phone down.'",questions:["Why do teenagers need more sleep than adults, and what happens when they don't get it?","Should school start times be later — what does research say?","Is screen time really the biggest sleep disruptor, or is it more complicated?"],angles:["Chronobiology","School start times debate","Sleep and memory","Cultural attitudes to sleep"],sources:[{name:"NHS — Sleep tips for teenagers",type:"Health service",url:"nhs.uk",note:"Practical, evidence-based"},{name:"Sleep Foundation — Teens and sleep",type:"Research organisation",url:"sleepfoundation.org",note:"Good evidence summaries — check for mattress company funding"},{name:"Walker, M. — 'Why We Sleep' (summary)",type:"Book/popular science",url:"Various reviews",note:"Influential but some claims contested — good for critical analysis"}],aiWarning:"AI confidently gives sleep statistics, but many are surprisingly hard to verify. Specific performance claims often have more caveats than AI acknowledges."},
+{id:9,title:"Social Media & Self-Worth",icon:"📱",tagline:"Comparison culture, mental health, and healthier engagement",cat:"Identity & Image",catColor:"#E91E90",filter:"identity",overview:"Why scrolling makes you feel worse, how platforms are designed to keep you comparing, passive vs. active use, and strategies for healthier engagement beyond 'just delete it.'",questions:["Does social media actually cause mental health problems, or is it more complicated?","Why is passive scrolling worse than active posting?","What strategies for healthier social media use actually have evidence?"],angles:["Social comparison theory","Platform design","Active vs. passive use","Digital detox debate"],sources:[{name:"Jonathan Haidt — After Babel (Substack)",type:"Academic/opinion",url:"afterbabel.com",note:"Strong 'social media harms teens' argument — presents one side"},{name:"Andrew Przybylski (Oxford) — Screen time research",type:"Academic",url:"Various papers",note:"More measured, 'it's complicated' perspective — good counterpoint"},{name:"5Rights Foundation — research",type:"Charity/NGO",url:"5rightsfoundation.com",note:"Children's digital rights perspective"}],aiWarning:"The research is more contested than AI typically acknowledges. AI may present the 'social media is destroying mental health' narrative as settled fact. Look for actual studies and check who funded them."},
+{id:10,title:"Dealing With Uncertainty",icon:"🔮",tagline:"Career anxiety, the pressure to 'have it figured out'",cat:"Life Skills",catColor:"#C4572A",filter:"life",overview:"The pressure to know what you want at 16, decision paralysis, how adults actually ended up in their careers (rarely a straight line), and tolerating uncertainty.",questions:["Is the pressure to 'have it figured out' by 16-18 helpful or harmful?","How do most adults actually end up in their careers?","What does psychology say about 'intolerance of uncertainty'?"],angles:["Career development theory","Decision paralysis","Alternative paths","Cultural expectations"],sources:[{name:"Krumboltz — Planned Happenstance theory",type:"Academic",url:"Various summaries",note:"Influential career theory about embracing uncertainty"},{name:"Education & Employers — research reports",type:"Research/charity",url:"educationandemployers.org",note:"UK data on career pathways and aspirations"},{name:"The Student Room / UCAS — Student experience data",type:"Platform data",url:"Various",note:"What students actually say — not what adults think they need"}],aiWarning:"AI gives generic career advice. It tends to present career paths as more linear than they are and overemphasises individual choice without acknowledging structural factors."},
+{id:11,title:"Building & Maintaining Friendships",icon:"🤝",tagline:"Loneliness, changing friend groups, making friends in new contexts",cat:"Relationships",catColor:"#6B7D3A",filter:"relationships",overview:"Friendships — not romantic relationships. Making, keeping, and losing friends during adolescence. Loneliness, friend group shifts, and what research says about lasting friendships.",questions:["Why do friendships change so much during the teenage years?","How common is loneliness among teenagers?","How do you make friends in a new context when everyone else already has groups?"],angles:["Loneliness research","Quality vs. quantity","Third culture kid friendships","Digital vs. in-person"],sources:[{name:"Campaign to End Loneliness — Research",type:"Charity/NGO",url:"campaigntoendloneliness.org",note:"UK loneliness research, some teen-specific data"},{name:"Relate — Young people and friendships",type:"Relationship charity",url:"relate.org.uk",note:"Practical perspective on teen friendships"},{name:"The Children's Society — Good Childhood Report",type:"Research report",url:"childrenssociety.org.uk",note:"Annual UK data on children's wellbeing including friendships"}],aiWarning:"AI gives generic friendship advice ('be yourself,' 'join clubs'). It may underestimate how hard it is to break into established groups, especially in international school contexts."}
+];
+
+const auditTools=[
+{title:"Ask for sources",desc:"Then check if those sources actually exist. Google the exact title, author, and date. If the AI cited a study, look for the original paper — not just another page repeating the same claim.",icon:"🔍"},
+{title:"Ask the same question differently",desc:"Rephrase your question and ask again. If the answer changes significantly, something's off. Consistent knowledge gives consistent answers; pattern-matching gives whatever fits the phrasing.",icon:"🔄"},
+{title:"Ask a follow-up that requires depth",desc:"Push deeper on one point. 'You said sleep deprivation affects memory — can you explain the specific mechanism?' If the answer gets vague, repetitive, or starts hedging, it may be hitting the limits of what it actually knows.",icon:"⬇️"},
+{title:"Deliberately ask something you know",desc:"Test the AI with a question you already know the answer to. Can you catch it being wrong? This calibrates your trust — if it gets something wrong that you can verify, how much should you trust it on things you can't?",icon:"🎯"},
+{title:"Cross-reference with a named source",desc:"Find a real organisation or published study that says the same thing. NHS, WHO, a university research centre, a peer-reviewed paper. If you can't find independent confirmation, treat the AI's claim with skepticism.",icon:"✅"}
+];
+
+const reflectQuestions=[
+{q:"What was AI actually good for in this research process? Where did it genuinely help?",color:"#2BB5B2"},
+{q:"Where did it mislead you, or where would it have if you hadn't checked?",color:"#7C5CBF"},
+{q:"Did hearing other people's AI Report sections change how you think about using AI?",color:"#E8451C"},
+{q:"What 'rules' would you now give to a younger student about using AI for research?",color:"#6B7D3A"}
+];
+
+const exFindings=[
+{point:"Graduate outcomes vary more by subject than by university prestige",evidence:"UK Department for Education Longitudinal Education Outcomes data shows that subject choice accounts for a larger income differential than institutional prestige for most career paths. A nursing graduate from a mid-ranking university typically out-earns an arts graduate from a Russell Group institution within five years.",strength:"Strong — government data, large sample size"},
+{point:"Campus visits are one of the strongest predictors of student satisfaction",evidence:"HEPI/Advance HE Student Academic Experience Survey (2023) found that students who visited before accepting were significantly more likely to report satisfaction. Yet many students — especially international and lower-income students — decide without visiting.",strength:"Moderate — survey data, self-reported, but large annual sample"},
+{point:"League tables measure institutional metrics, not student experience",evidence:"University league tables (Times, Guardian, QS) weight research output, entry standards, and staff ratios — factors that describe the institution's profile but don't directly measure whether students learn well or feel supported. The TEF was created partly to address this gap but has its own criticisms.",strength:"Strong conceptual point — complex, as tables do correlate with some outcomes"},
+{point:"'Fit' matters more than 'best' — but 'fit' is hard to define at 17",evidence:"Research on student retention (Thomas, 2012; Yorke & Longden, 2008) consistently finds that students who leave early often cite 'wrong fit' rather than academic failure. However, 'fit' is culturally shaped — what feels like a good fit depends on what you've been exposed to.",strength:"Moderate — well-established finding but 'fit' is a fuzzy concept"}
+];
+
+// ═══ INIT ═══
+const tabDefs=[
+{id:"topics",label:"Topics",icon:"📋"},
+{id:"research",label:"Research Phase",icon:"🔍"},
+{id:"handoff",label:"Handoff Phase",icon:"📦"},
+{id:"presentations",label:"Presentations",icon:"🎤"},
+{id:"example",label:"Example Brief",icon:"📄"}
+];
+
+let currentTab="topics";
+let currentFilter="all";
+let expandedTopic=null;
+let expandedAudit=null;
+
+function init(){
+  renderTabs();
+  renderFilters();
+  renderTopics();
+  renderAuditTools();
+  renderReflection();
+  renderExample();
+  loadBriefData();
+  showTab("topics");
+}
+
+function renderTabs(){
+  const bar=document.getElementById("tab-bar");
+  bar.innerHTML=tabDefs.map(t=>`<button class="tab-btn${t.id===currentTab?" active":""}" data-tab="${t.id}">${t.icon} ${t.label}</button>`).join("");
+  bar.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+}
+
+function showTab(id){
+  currentTab=id;
+  document.querySelectorAll(".tab-content").forEach(el=>el.classList.remove("active"));
+  document.getElementById("tab-"+id).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(b=>{b.classList.toggle("active",b.dataset.tab===id)});
+}
+
+function renderFilters(){
+  const bar=document.getElementById("filter-bar");
+  const filters=[{id:"all",label:"All"},{id:"mind",label:"Mind & Stress"},{id:"identity",label:"Identity & Image"},{id:"relationships",label:"Relationships"},{id:"life",label:"Life Skills"}];
+  bar.innerHTML=filters.map(f=>`<button class="filter-btn${f.id===currentFilter?" active":""}" data-filter="${f.id}">${f.label}</button>`).join("");
+  bar.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>{currentFilter=b.dataset.filter;renderFilters();renderTopics();}));
+}
+
+function renderTopics(){
+  const grid=document.getElementById("topics-grid");
+  const filtered=currentFilter==="all"?topics:topics.filter(t=>t.filter===currentFilter);
+  grid.innerHTML=filtered.map(t=>{
+    const isOpen=expandedTopic===t.id;
+    return `<div class="topic-card${isOpen?" expanded":""}" data-id="${t.id}">
+      <div class="card-header" onclick="toggleTopic(${t.id})">
+        <div class="card-icon" style="background:${t.catColor}15;color:${t.catColor}">${t.icon}</div>
+        <div class="card-title-group"><div class="card-title">${t.title}</div><div class="card-tagline">${t.tagline}</div></div>
+        <span class="card-cat" style="background:${t.catColor}">${t.cat}</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body"${isOpen?' style="max-height:2000px"':""}>
+        <div class="card-body-inner">
+          <div style="margin-top:16px"><h4 class="section-title-sm" style="color:var(--accent-teal)">What This Topic Is About</h4><p style="font-size:.92rem;color:#444;line-height:1.7">${t.overview}</p></div>
+          <div style="margin-top:16px"><h4 class="section-title-sm" style="color:var(--accent-purple)">Starter Research Questions</h4><ul class="starter-q">${t.questions.map(q=>`<li>${q}</li>`).join("")}</ul></div>
+          <div style="margin-top:16px"><h4 class="section-title-sm" style="color:var(--accent-orange)">Curated Sources</h4>${t.sources.map(s=>`<div class="source-card"><div class="name">${s.name}</div><div class="meta"><em>${s.type}</em> · ${s.url}</div><div class="note">${s.note}</div></div>`).join("")}</div>
+          <div style="margin-top:16px"><h4 class="section-title-sm" style="color:var(--accent-olive)">Possible Angles</h4><div class="angles">${t.angles.map(a=>`<span class="angle-tag">${a}</span>`).join("")}</div></div>
+          <div class="ai-warning"><strong>⚠ AI Watch:</strong> ${t.aiWarning}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function toggleTopic(id){
+  expandedTopic=expandedTopic===id?null:id;
+  renderTopics();
+  if(expandedTopic){
+    setTimeout(()=>{const el=document.querySelector(`.topic-card[data-id="${id}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})},100);
+  }
+}
+
+function renderAuditTools(){
+  const el=document.getElementById("audit-tools");
+  el.innerHTML=auditTools.map((t,i)=>`<div class="audit-item${expandedAudit===i?" open":""}" data-idx="${i}">
+    <div class="audit-head" onclick="toggleAudit(${i})"><span class="icon">${t.icon}</span><span class="label">${t.title}</span><span class="chev">▼</span></div>
+    <div class="audit-body"${expandedAudit===i?' style="max-height:200px"':""}><div class="audit-body-inner">${t.desc}</div></div>
+  </div>`).join("");
+}
+
+function toggleAudit(i){expandedAudit=expandedAudit===i?null:i;renderAuditTools()}
+
+function renderReflection(){
+  document.getElementById("reflect-questions").innerHTML=reflectQuestions.map((q,i)=>`<div class="reflect-q" style="border-color:${q.color};background:${i%2===0?"var(--light-bg)":"#fff"}"><strong style="color:${q.color}">${i+1}.</strong> ${q.q}</div>`).join("");
+}
+
+function renderExample(){
+  document.getElementById("example-findings").innerHTML=`<h3 class="section-title">Key Findings</h3>`+exFindings.map((f,i)=>`<div class="example-finding"><div class="num">Finding ${i+1}</div><p class="point">${f.point}</p><p class="evidence">${f.evidence}</p><div class="strength">Source strength: ${f.strength}</div></div>`).join("");
+
+  document.getElementById("example-sources").innerHTML=`<h3 class="section-title">Source Quality Notes</h3><p style="font-size:.92rem;color:#444;line-height:1.7">The DfE outcomes data is strong — it's large-scale, longitudinal, and publicly available. The HEPI survey is solid but self-reported. I also used a Times Higher Education article summarising league table methodology, which was helpful for understanding what tables actually measure. One weaker source: a blog post from a university marketing department claiming their graduates are 'highly employable' — this is marketing, not evidence, and I flagged it in my Research Trail.</p>`;
+
+  document.getElementById("example-ai").innerHTML=`<h3 class="section-title" style="color:var(--accent-orange)">🤖 The AI Report</h3><p style="font-size:.92rem;color:#444;line-height:1.7">AI was genuinely useful for getting an initial overview of factors to consider when choosing a university — it listed things like location, course content, student support, and cost that gave me a solid starting structure. However, when I asked for evidence that prestigious universities lead to better outcomes, it confidently cited statistics that I couldn't verify. One 'study' it referenced didn't appear to exist. It also gave very generic advice ('visit the campus,' 'talk to current students') without acknowledging that not everyone can do this. The biggest insight: AI was great as a brainstorming partner for angles I hadn't considered, but poor as a source of specific evidence.</p>`;
+
+  document.getElementById("example-angle").innerHTML=`<h3 class="section-title">Suggested Presentation Angle</h3><p style="font-size:.92rem;color:#444;line-height:1.7">I'd structure the presentation around the question 'What are you actually choosing when you choose a university?' and challenge the assumption that prestige = quality of experience. Start with the surprising finding about subject vs. institution, then explore what league tables actually measure, then end with the 'fit' concept and why it's important but hard to pin down.</p>`;
+}
+
+// ═══ BRIEF STORAGE ═══
+const BRIEF_KEY="research-ai-literacy-brief";
+const briefFields=["b-name","b-topic","b-question","b-f1p","b-f1e","b-f1s","b-f2p","b-f2e","b-f2s","b-f3p","b-f3e","b-f3s","b-f4p","b-f4e","b-f4s","b-sources","b-ai","b-angle"];
+
+function loadBriefData(){
+  try{
+    const raw=localStorage.getItem(BRIEF_KEY);
+    if(raw){const data=JSON.parse(raw);briefFields.forEach(f=>{const el=document.getElementById(f);if(el&&data[f])el.value=data[f];})}
+  }catch(e){}
+}
+
+function getBriefData(){
+  const data={};briefFields.forEach(f=>{const el=document.getElementById(f);if(el)data[f]=el.value;});return data;
+}
+
+function saveBrief(){
+  try{localStorage.setItem(BRIEF_KEY,JSON.stringify(getBriefData()));
+    const msg=document.getElementById("save-msg");msg.style.display="block";setTimeout(()=>msg.style.display="none",2000);
+  }catch(e){alert("Could not save — your browser may have storage disabled.")}
+}
+
+function exportBrief(){
+  const d=getBriefData();
+  let t=`HANDOFF BRIEF\n${"=".repeat(50)}\n\n`;
+  t+=`Name: ${d["b-name"]}\nTopic: ${d["b-topic"]}\nResearch Question: ${d["b-question"]}\n\n`;
+  t+=`KEY FINDINGS\n${"-".repeat(30)}\n\n`;
+  for(let i=1;i<=4;i++){const p=d[`b-f${i}p`];if(p){t+=`Finding ${i}: ${p}\nEvidence: ${d[`b-f${i}e`]}\nSource Strength: ${d[`b-f${i}s`]}\n\n`;}}
+  t+=`SOURCE QUALITY NOTES\n${"-".repeat(30)}\n${d["b-sources"]}\n\n`;
+  t+=`AI REPORT\n${"-".repeat(30)}\n${d["b-ai"]}\n\n`;
+  t+=`SUGGESTED PRESENTATION ANGLE\n${"-".repeat(30)}\n${d["b-angle"]}\n`;
+  const blob=new Blob([t],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=`handoff_brief_${(d["b-topic"]||"untitled").replace(/\s+/g,"_").toLowerCase()}.txt`;
+  a.click();URL.revokeObjectURL(url);
+}
+
+function resetBrief(){
+  if(confirm("Clear your entire brief? This cannot be undone.")){
+    briefFields.forEach(f=>{const el=document.getElementById(f);if(el)el.value="";});
+    localStorage.removeItem(BRIEF_KEY);
+  }
+}
+
+// Auto-save on input
+document.addEventListener("input",function(e){
+  if(briefFields.includes(e.target.id)){
+    try{localStorage.setItem(BRIEF_KEY,JSON.stringify(getBriefData()));}catch(ex){}
+  }
+});
+
+init();
+</script>
+</body>
+</html>
